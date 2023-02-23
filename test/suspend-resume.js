@@ -5,7 +5,8 @@ let suspended = false
 process
   .on('suspend', () => {
     suspended = true
-
+  })
+  .on('idle', () => {
     process.resume()
   })
   .on('resume', () => {
