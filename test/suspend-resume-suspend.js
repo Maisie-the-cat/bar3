@@ -1,14 +1,15 @@
 const assert = require('bare-assert')
 
-let suspended = false
+let suspended = 0
 let idle = false
 
 Bare.on('exit', () => {
   assert(idle, 'Should have idled')
+  assert(suspended === 2, 'Should have suspended 2 times')
 })
   .on('suspend', () => {
     console.log('emit suspend')
-    suspended = true
+    suspended++
   })
   .on('idle', () => {
     console.log('emit idle')
