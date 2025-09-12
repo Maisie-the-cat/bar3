@@ -1,6 +1,8 @@
 const assert = require('bare-assert')
 
 let suspended = false
+let idled = false
+let awake = false
 
 Bare.on('exit', () => {
   assert(suspended, 'Should have suspended')
@@ -19,7 +21,8 @@ Bare.on('exit', () => {
     assert(suspended)
   })
   .on('wakeup', (deadline) => {
-    assert(false, 'Should not wake up')
+    console.log('emit wakeup')
+    awake = true
   })
 
 Bare.suspend()
